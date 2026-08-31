@@ -13,11 +13,19 @@
 <meta property="og:image" content="https://yordyserna.github.io/cabanas-puerta-del-sol/assets/img/piscina-principal.jpg">
 <meta property="og:locale" content="es_CL">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
+<!-- Politica de seguridad de contenido: el navegador solo puede cargar
+     archivos de este mismo sitio. Sin CDN, sin librerias de terceros, sin
+     rastreadores. Las directivas que exigen cabecera HTTP (frame-ancestors,
+     X-Frame-Options, HSTS) no se declaran aca: GitHub Pages no permite
+     cabeceras. El mapa de Google se abre en pestana nueva, no incrustado. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; form-action 'self'; base-uri 'none'; frame-src https://www.google.com; object-src 'none'">
+<!-- Al salir del sitio se envia solo el dominio, nunca la pagina exacta. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<!-- Fuentes propias: cero peticiones a Google ni a Fontshare. El preload va
+     solo para la display del titular. -->
+<link rel="preload" href="assets/fuentes/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fuentes.css">
 <link rel="stylesheet" href="assets/css/estilos.css">
 
 <script type="application/ld+json">
@@ -48,20 +56,12 @@
 }
 </script>
 
-<script>
-  /* Red de seguridad: si app.js no carga (CDN caído, archivo movido, error de
-     red), este temporizador quita la clase .js y todo el contenido que estaba
-     escondido esperando su animación aparece igual. app.js lo cancela al
-     arrancar. */
-  window.respaldoJs = setTimeout(function () {
-    document.documentElement.classList.remove("js");
-  }, 2200);
-</script>
+<script src="assets/js/respaldo.js"></script>
 </head>
 <body>
 
 <!-- ══ Iconos: un solo sprite, se pintan con currentColor ══ -->
-<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+<svg width="0" height="0" aria-hidden="true" focusable="false" class="sprite-iconos">
   <defs>
     <symbol id="i-hoja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
     <symbol id="i-agua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
@@ -660,8 +660,8 @@
   <span class="wasap__globo">Escríbenos</span>
 </a>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

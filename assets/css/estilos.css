@@ -1327,3 +1327,8 @@ h1, h2, h3, .titulo, .cifras dt, .franja__cita p, .marca__texto strong {
   .cinta + .cinta { margin-top: 1rem; }
   .hero__foto, .franja__foto, .nosotros__foto1, .nosotros__foto2 { transform: none !important; }
 }
+
+/* El sprite de iconos llevaba style="position:absolute" en el HTML. Se movio
+   acá porque la Content-Security-Policy con style-src 'self' bloquea los
+   atributos style en linea (30-08-2026). */
+.sprite-iconos { position: absolute; }
